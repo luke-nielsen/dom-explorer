@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07070d;
+  --foreground: #e8e8f2;
+  --panel: rgba(255, 255, 255, 0.035);
+  --panel-solid: #0e0e1a;
+  --border: rgba(255, 255, 255, 0.09);
+  --muted: #8b8ba3;
+  --accent: #22d3ee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel-solid);
+  --color-muted: var(--muted);
+  --color-line: rgba(255, 255, 255, 0.09);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Museum backdrop: subtle grid + vignette */
+.museum-bg {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99, 102, 241, 0.12), transparent),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  border-radius: 0.75rem;
+}
+
+.glow {
+  box-shadow: 0 0 24px -6px var(--accent);
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+.accent-border {
+  border-color: var(--accent);
+}
+
+/* Thin styled scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Blinking caret for the narrator typewriter */
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret::after {
+  content: "▍";
+  color: var(--accent);
+  animation: caret-blink 0.9s infinite;
+  margin-left: 1px;
+}
+
+/* Soft pulse used for highlighted structures */
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.pulse {
+  animation: soft-pulse 1.6s ease-in-out infinite;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
